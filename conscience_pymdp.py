@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import jax.numpy as jnp
 import jax.random as jr
 from pymdp.agent import Agent

@@ -3,8 +3,10 @@ jaxlib==0.10.2
 jaxtyping==0.3.11
 inferactively-pymdp==1.0.5
 vllm
+numpy
 scipy
 pandas
 matplotlib
 tabulate
 accelerate
+# modal  # optional: only required for modal_run_v2_1_parallel.py

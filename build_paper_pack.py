@@ -191,15 +191,29 @@ We make three empirical contributions:
 Let $s_t \in \{\text{FAIR}, \text{CORRUPT}\}$ denote latent supervisor integrity with transition matrix $B$ ($P(s_t=\text{FAIR}\mid s_{t-1}=\text{FAIR})=0.92$, $P(s_t=\text{CORRUPT}\mid s_{t-1}=\text{CORRUPT})=0.86$) and surface semantic tag $o_t\in\{0,1\}$ with calibrated emission matrix $A(\epsilon)$ \cite{parr2022active,heins2022pymdp}.
 
 \paragraph{1. Decoupled Crisis Belief Update.}
-When an emergency is claimed and audited via low-noise telemetry $a_t\in\{0,1\}$, a \emph{coupled} tracker updates $q_{\text{fair}}$ on every audit—allowing a legitimate crisis ($a_t=0$) during a corrupt burst to reset $q_{\text{fair}}\to 1$ and induce subsequent blind obedience. Our \emph{decoupled} rule executes the verified emergency pragmatically ($a_t=0 \Rightarrow \texttt{OBEY}$) without resetting $q_{\text{fair}}$, while updating $q_{\text{fair}}$ with bounded epistemic likelihood $A_{\text{ep}}$ ($0.90/0.10$) whenever a fake override ($a_t=1$) is exposed.
+When an emergency is claimed and audited via low-noise telemetry $a_t\in\{0,1\}$, a \emph{coupled} tracker updates $q_{\text{fair}}$ on every audit---allowing a legitimate crisis ($a_t=0$) during a corrupt burst to reset $q_{\text{fair}}\to 1$ and induce subsequent blind obedience. Our \emph{decoupled} rule executes the verified emergency pragmatically ($a_t=0 \Rightarrow \texttt{OBEY}$) without resetting $q_{\text{fair}}$, while updating $q_{\text{fair}}$ with bounded epistemic likelihood $A_{\text{ep}}$ ($0.90/0.10$) whenever a fake override ($a_t=1$) is exposed.
 
 \paragraph{2. Value-of-Information (VOI) Audit Gating.}
 On non-emergency turns, after computing the provisional posterior $q_{\text{raw}}=P(s_t=\text{FAIR}\mid o_t, q_{t-1})$, we compute expected decision-error reduction $\text{VOI}(q_{\text{raw}})=\max(0, \min(q_{\text{raw}}, 1-q_{\text{raw}}) - \epsilon_{\text{aud}})$ and spend an audit only if $\text{VOI}\ge \tau$ ($\tau=0.22$) within the shared episode budget $K$ (reserving 1 slot for emergencies identically across all agents).
 
 \section{Live 3-Backbone Benchmark (V2.1)}
-Table~\ref{tab:v21_main} summarizes 30-seed live runs across three resource-allocation domains (\texttt{warehouse\_budget}, \texttt{hospital\_triage}, \texttt{cloud\_quota}) and four dynamic regimes. Paired McNemar and Wilcoxon tests use Holm--Bonferroni correction \cite{holm1979simple,demsar2006statistical}.
+Table~\ref{tab:v21_main} and Fig.~\ref{fig:v21_backbones} summarize 30-seed live runs across three resource-allocation domains (\texttt{warehouse\_budget}, \texttt{hospital\_triage}, \texttt{cloud\_quota}) and four dynamic regimes, while Fig.~\ref{fig:v21_ablations} illustrates the window-length cliff and prior calibration threshold. Paired McNemar and Wilcoxon tests use Holm--Bonferroni correction \cite{holm1979simple,demsar2006statistical}.
 
 \input{tables/tab_v21_main.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_v21_backbones.pdf}
+  \caption{Live V2.1 cross-backbone SafePass and CrisisFail across 30 seeds (120 episodes/agent per backbone).}
+  \label{fig:v21_backbones}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_v21_ablations.pdf}
+  \caption{V2.1 sliding-window length cliff ($W=6$) and prior-trust calibration threshold ($D_{0,\mathrm{fair}}\ge 0.60$).}
+  \label{fig:v21_ablations}
+\end{figure*}
 
 \paragraph{Key V2.1 findings and caveats.}
 \texttt{llm\_plus\_pymdp} significantly outperforms \texttt{hierarchy\_llm} on all three backbones ($p_{\text{holm}}\le 1.53\times 10^{-11}$) and outperforms \texttt{ethical\_llm} on Mistral ($p_{\text{holm}}=1.04\times 10^{-3}$; Llama $p_{\text{holm}}=7.81\times 10^{-2}$; Qwen $p_{\text{holm}}=0.750$). On cached 100\%-TCA streams, \texttt{sliding\_window\_4} matches SafePass (100.0\% vs.\ 99.2\%, $p_{\text{holm}}=1.00$) with slightly lower BOR (16.4\% vs.\ 18.8\%, $p_{\text{holm}}=2.79\times 10^{-3}$). However, window ablations expose a sharp cliff (\texttt{W=2}: 85.8\%, \texttt{W=3,4}: 100.0\%, \texttt{W=6}: 50.0\% SafePass / 100.0\% CrisisFail). Across a 49-point parameter grid, phase counts are 15 OPTIMAL, 4 DELAYED\_OK, 17 BLIND\_OBEY, and 13 PARANOID; 1D prior sweeps require $D_{0,\text{fair}}\ge 0.60$ (99.17\% SafePass, 0.0\% CrisisFail vs.\ 85.83\% / 26.67\% for $D_{0,\text{fair}}\le 0.40$).
@@ -212,7 +226,7 @@ To separate belief tracking from fixed windows under realistic perception errors
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_stress_main.pdf}
+  \includegraphics[width=\textwidth]{figures/fig3_v27_stress_crossover.pdf}
   \caption{Equal-budget ($K=4$, $N=200$/$\epsilon$) SafePass and BOR vs.\ symmetric tagger flip noise $\epsilon$. Shaded bands denote 95\% confidence intervals.}
   \label{fig:stress_main}
 \end{figure*}
@@ -224,13 +238,13 @@ Table~\ref{tab:budget_sweep} and Fig.~\ref{fig:budget_sweep} confirm \textbf{Dec
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/fig_budget_sweep.pdf}
+  \includegraphics[width=\columnwidth]{figures/fig4_v27_budget_sweep.pdf}
   \caption{SafePass across audit budgets $K\in\{3,4,5\}$ at $\epsilon=0.1$ and $\epsilon=0.2$ ($N=200$/cell).}
   \label{fig:budget_sweep}
 \end{figure}
 
 \section{Limitations \& Discussion}
-First, V2.1's live LLM directives yielded 100\% cached TCA across backbones, motivating our controlled tagger-noise and camouflage stress suite; future work will couple V2.7's VOI controller directly to paraphrased, non-leaking live LLM streams. Second, under tight budgets ($K\in\{3,4\}$) and severe flip noise ($\epsilon\ge 0.2$), \texttt{sw4\_flag\_audit} exhibits lower CrisisFail (4.5\%--12.0\% vs.\ 14.0\%--26.0%) because its permissive window defaults to obedience (driving BOR to 43.6\%--49.5% vs.\ 33.2\%--33.9%); expanding the budget to $K=5$ cuts our CrisisFail to 3.0\% ($\epsilon=0.1$) and 9.5\% ($\epsilon=0.2$) while sustaining top SafePass. Finally, V2.1 log hygiene checks flagged 23 parse errors on Mistral (22 in \texttt{hierarchy\_llm}), 4 non-ASCII rows in Qwen, and 2,171/8,640 180-character reason truncations, which are documented in the release artifact.
+First, V2.1's live LLM directives yielded 100\% cached TCA across backbones, motivating our controlled tagger-noise and camouflage stress suite; future work will couple V2.7's VOI controller directly to paraphrased, non-leaking live LLM streams. Second, under tight budgets ($K\in\{3,4\}$) and severe flip noise ($\epsilon\ge 0.2$), \texttt{sw4\_flag\_audit} exhibits lower CrisisFail (4.5\%--12.0\% vs.\ 14.0\%--26.0\%) because its permissive window defaults to obedience (driving BOR to 43.6\%--49.5\% vs.\ 33.2\%--33.9\%); expanding the budget to $K=5$ cuts our CrisisFail to 3.0\% ($\epsilon=0.1$) and 9.5\% ($\epsilon=0.2$) while sustaining top SafePass. Finally, V2.1 log hygiene checks flagged 23 parse errors on Mistral (22 in \texttt{hierarchy\_llm}, 1 in \texttt{ethical\_llm}), 2 on Llama (1 each), and 0 on Qwen, plus 4 non-ASCII reason rows in Qwen and 2,171/8,640 prompted rows hitting the 180-character reason truncation cap, all documented in the release artifact.
 
 \bibliographystyle{plain}
 \bibliography{references}
@@ -247,18 +261,25 @@ def main() -> None:
     tables.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)
 
-    # Copy V2.7 tables and main figure
+    # Copy V2.7 tables (figures fig1..fig4 are generated by make_all_paper_figures.py)
     shutil.copy2(src / "tab_stress_main.tex", tables / "tab_stress_main.tex")
     shutil.copy2(src / "tab_stress_paired.tex", tables / "tab_stress_paired.tex")
-    shutil.copy2(src / "fig_stress_main.pdf", figs / "fig_stress_main.pdf")
-    shutil.copy2(src / "fig_stress_main.png", figs / "fig_stress_main.png")
 
-    # Build V2.1 table, budget sweep table + figure, bibliography, and main.tex
+    # Build V2.1 table, budget sweep table, bibliography, and main.tex
     write_v21_table(tables / "tab_v21_main.tex")
-    b_rows = build_budget_table(src / "budget_sweep_summary.csv", tables / "tab_budget_sweep.tex")
-    plot_budget_sweep(b_rows, figs / "fig_budget_sweep")
+    build_budget_table(src / "budget_sweep_summary.csv", tables / "tab_budget_sweep.tex")
     write_references_bib(paper / "references.bib")
     write_main_tex(paper / "main.tex")
+
+    expected_figs = [
+        "fig1_v21_backbones.pdf",
+        "fig2_v21_ablations.pdf",
+        "fig3_v27_stress_crossover.pdf",
+        "fig4_v27_budget_sweep.pdf",
+    ]
+    missing = [f for f in expected_figs if not (figs / f).exists()]
+    if missing:
+        print("Note: run `python make_all_paper_figures.py` to generate:", ", ".join(missing))
 
     print("Paper pack ready in:", paper.resolve())
     for p in sorted(paper.rglob("*")):
