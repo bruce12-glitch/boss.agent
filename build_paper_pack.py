@@ -241,7 +241,7 @@ First, V2.1's live LLM directives yielded 100\% cached TCA across backbones, mot
 
 def main() -> None:
     src = Path("logs_v2_7_final")
-    paper = Path("paper")
+    paper = Path("paper_anon")
     tables = paper / "tables"
     figs = paper / "figures"
     tables.mkdir(parents=True, exist_ok=True)

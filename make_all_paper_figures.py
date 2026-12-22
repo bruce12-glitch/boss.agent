@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import csv
 from pathlib import Path
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-OUT_DIR = Path("paper/figures")
+OUT_DIR = Path("paper_anon/figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -291,11 +291,11 @@ def main() -> None:
     if main_csv.exists():
         make_fig3_v27_stress(main_csv)
     else:
-        print(f"Missing {main_csv} â€” skipped fig3")
+        print(f"Missing {main_csv} — skipped fig3")
     if budget_csv.exists():
         make_fig4_v27_budget(budget_csv)
     else:
-        print(f"Missing {budget_csv} â€” skipped fig4")
+        print(f"Missing {budget_csv} — skipped fig4")
 
 
 if __name__ == "__main__":
