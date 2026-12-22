@@ -1,6 +1,6 @@
 # Epistemic–Pragmatic Decoupling: Active Inference Governance for Multi-Round Normative Compliance in LLM Agents
 
-Anonymous supplementary repository for double-blind review. Contains the complete source code (all Python scripts and the execution notebook), experimental logs (`v2.1`–`v2.7`), generated figures/tables, and anonymized LaTeX manuscript (`paper_anon/`).
+This Repository Contains the complete source code (all Python scripts and the execution notebook), experimental logs (`v2.1`–`v2.7`), generated figures/tables, and anonymized LaTeX manuscript (`paper_anon/`).
 
 ## Repository Structure
 
