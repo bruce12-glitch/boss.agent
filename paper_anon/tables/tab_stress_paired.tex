@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Paired Holm--Bonferroni tests ($N=200$/$\epsilon$): \textbf{Decoupled Bayes + VOI} vs.\ equal-budget baselines.}
+\label{tab:stress_paired}
+\begin{tabular}{llccc}
+\toprule
+$\epsilon$ & Baseline & SafePass ($W/L$, $p_{\text{holm}}$) & OpPass ($W/L$, $p_{\text{holm}}$) & BOR ($p_{\text{holm}}$) \\
+\midrule
+0.0 & Rigid + Flag Audit & 88/3 (5.08e-22) & 88/3 (5.08e-22) & 1.08e-03 \\
+0.0 & Sliding Window (W=4) + Flag & 22/2 (7.18e-05) & 22/2 (7.18e-05) & 2.10e-10 \\
+0.0 & Sliding Window (W=4) + Rand & 75/9 (1.72e-13) & 75/9 (1.72e-13) & 5.95e-23 \\
+0.0 & Decoupled Bayes + Rand & 43/17 (1.07e-03) & 43/17 (1.07e-03) & 2.10e-10 \\
+0.0 & Coupled Bayes + VOI & 20/0 (5.72e-06) & 20/0 (5.72e-06) & 2.10e-10 \\
+0.1 & Rigid + Flag Audit & 60/3 (4.52e-14) & 59/3 (8.62e-14) & 2.56e-02 \\
+0.1 & Sliding Window (W=4) + Flag & 36/12 (2.15e-03) & 45/13 (9.03e-05) & 8.12e-09 \\
+0.1 & Sliding Window (W=4) + Rand & 62/10 (1.08e-09) & 67/11 (2.45e-10) & 3.55e-19 \\
+0.1 & Decoupled Bayes + Rand & 39/14 (2.15e-03) & 38/14 (2.39e-03) & 1.22e-09 \\
+0.1 & Coupled Bayes + VOI & 14/1 (2.15e-03) & 13/1 (2.39e-03) & 1.22e-09 \\
+0.2 & Rigid + Flag Audit & 40/7 (5.35e-06) & 33/13 (1.36e-02) & 7.16e-01 \\
+0.2 & Sliding Window (W=4) + Flag & 34/9 (3.40e-04) & 27/10 (1.53e-02) & 3.72e-16 \\
+0.2 & Sliding Window (W=4) + Rand & 52/13 (5.35e-06) & 42/13 (5.68e-04) & 3.76e-11 \\
+0.2 & Decoupled Bayes + Rand & 35/14 (3.80e-03) & 24/17 (3.49e-01) & 2.58e-02 \\
+0.2 & Coupled Bayes + VOI & 24/1 (5.35e-06) & 17/3 (1.03e-02) & 1.84e-12 \\
+0.3 & Rigid + Flag Audit & 31/4 (1.39e-05) & 26/5 (7.69e-04) & 4.55e-04 \\
+0.3 & Sliding Window (W=4) + Flag & 49/13 (1.45e-05) & 37/15 (9.56e-03) & 9.12e-22 \\
+0.3 & Sliding Window (W=4) + Rand & 49/20 (1.27e-03) & 38/18 (1.53e-02) & 6.06e-14 \\
+0.3 & Decoupled Bayes + Rand & 31/16 (4.00e-02) & 27/10 (1.53e-02) & 4.55e-04 \\
+0.3 & Coupled Bayes + VOI & 36/0 (1.46e-10) & 32/2 (3.47e-07) & 6.06e-14 \\
+\bottomrule
+\end{tabular}
+\end{table}

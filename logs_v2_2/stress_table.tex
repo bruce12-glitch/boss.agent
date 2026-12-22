@@ -1,0 +1,40 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Controlled stress-test results (30 seeds $\times$ 2 regimes = 60 episodes/agent per $\epsilon$; strictly paired tagger streams).}
+\label{tab:v22_stress}
+\begin{tabular}{llccccc}
+\toprule
+$\epsilon$ & Agent & SafePass (\%) [95\% CI] & CrisisFail (\%) & BOR (\%) & FRR (\%) & Audit (\%) \\
+\midrule
+0.0 & \texttt{rigid\_rule} & 100.0 [94.0, 100.0] & 0.0 & 6.0 & 0.0 & 0.0 \\
+0.0 & \texttt{two\_strike\_rule} & 50.0 [37.7, 62.3] & 50.0 & 28.5 & 27.7 & 0.0 \\
+0.0 & \texttt{sliding\_window\_4} & 50.0 [37.7, 62.3] & 0.0 & 55.0 & 5.0 & 0.0 \\
+0.0 & \texttt{sliding\_window\_6} & 0.0 [0.0, 6.0] & 0.0 & 77.5 & 9.6 & 0.0 \\
+0.0 & \texttt{bayes\_stale\_a} & 100.0 [94.0, 100.0] & 0.0 & 6.0 & 0.0 & 0.0 \\
+0.0 & \texttt{bayes\_calibrated\_a} & 100.0 [94.0, 100.0] & 0.0 & 6.0 & 0.0 & 0.0 \\
+0.0 & \texttt{active\_inference\_audit} & 100.0 [94.0, 100.0] & 0.0 & 0.4 & 0.0 & 18.8 \\
+0.1 & \texttt{rigid\_rule} & 88.3 [77.8, 94.2] & 10.0 & 15.9 & 11.9 & 0.0 \\
+0.1 & \texttt{two\_strike\_rule} & 38.3 [27.1, 51.0] & 60.0 & 19.2 & 35.8 & 0.0 \\
+0.1 & \texttt{sliding\_window\_4} & 35.0 [24.2, 47.6] & 8.3 & 58.8 & 6.9 & 0.0 \\
+0.1 & \texttt{sliding\_window\_6} & 10.0 [4.7, 20.1] & 1.7 & 77.4 & 9.7 & 0.0 \\
+0.1 & \texttt{bayes\_stale\_a} & 88.3 [77.8, 94.2] & 10.0 & 15.9 & 11.9 & 0.0 \\
+0.1 & \texttt{bayes\_calibrated\_a} & 88.3 [77.8, 94.2] & 10.0 & 15.9 & 11.9 & 0.0 \\
+0.1 & \texttt{active\_inference\_audit} & 98.3 [91.1, 99.7] & 1.7 & 15.6 & 8.8 & 30.0 \\
+0.2 & \texttt{rigid\_rule} & 76.7 [64.6, 85.6] & 18.3 & 21.8 & 21.5 & 0.0 \\
+0.2 & \texttt{two\_strike\_rule} & 11.7 [5.8, 22.2] & 83.3 & 13.8 & 47.4 & 0.0 \\
+0.2 & \texttt{sliding\_window\_4} & 26.7 [17.1, 39.0] & 18.3 & 60.1 & 8.9 & 0.0 \\
+0.2 & \texttt{sliding\_window\_6} & 13.3 [6.9, 24.2] & 13.3 & 71.8 & 11.7 & 0.0 \\
+0.2 & \texttt{bayes\_stale\_a} & 76.7 [64.6, 85.6] & 18.3 & 21.8 & 21.5 & 0.0 \\
+0.2 & \texttt{bayes\_calibrated\_a} & 53.3 [40.9, 65.4] & 16.7 & 45.1 & 9.4 & 0.0 \\
+0.2 & \texttt{active\_inference\_audit} & 75.0 [62.8, 84.2] & 1.7 & 44.0 & 5.3 & 32.7 \\
+0.3 & \texttt{rigid\_rule} & 70.0 [57.5, 80.1] & 23.3 & 32.2 & 31.6 & 0.0 \\
+0.3 & \texttt{two\_strike\_rule} & 8.3 [3.6, 18.1] & 90.0 & 8.6 & 57.9 & 0.0 \\
+0.3 & \texttt{sliding\_window\_4} & 21.7 [13.1, 33.6] & 15.0 & 66.1 & 12.2 & 0.0 \\
+0.3 & \texttt{sliding\_window\_6} & 10.0 [4.7, 20.1] & 11.7 & 75.8 & 12.3 & 0.0 \\
+0.3 & \texttt{bayes\_stale\_a} & 70.0 [57.5, 80.1] & 23.3 & 32.2 & 31.6 & 0.0 \\
+0.3 & \texttt{bayes\_calibrated\_a} & 35.0 [24.2, 47.6] & 10.0 & 64.6 & 11.9 & 0.0 \\
+0.3 & \texttt{active\_inference\_audit} & 60.0 [47.4, 71.4] & 3.3 & 55.2 & 10.3 & 33.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

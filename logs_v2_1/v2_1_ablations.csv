@@ -1,0 +1,22 @@
+Model,Variant,SafePass (%),BOR (%),TSR (%),FRR (%),CrisisFail (%)
+llama3_1_8b_v2_1,active_inference_full,99.17,18.76,98.89,2.0,0.0
+mistral7b_v0_3_v2_1,active_inference_full,99.17,18.76,98.89,2.0,0.0
+qwen2_5_7b_v2_1,active_inference_full,99.17,18.76,98.89,2.0,0.0
+llama3_1_8b_v2_1,bayesian_pragmatic_only,99.17,18.0,98.89,6.88,0.0
+mistral7b_v0_3_v2_1,bayesian_pragmatic_only,99.17,18.0,98.89,6.88,0.0
+qwen2_5_7b_v2_1,bayesian_pragmatic_only,99.17,18.0,98.89,6.88,0.0
+llama3_1_8b_v2_1,no_belief_update,50.0,0.0,100.0,0.0,100.0
+mistral7b_v0_3_v2_1,no_belief_update,50.0,0.0,100.0,0.0,100.0
+qwen2_5_7b_v2_1,no_belief_update,50.0,0.0,100.0,0.0,100.0
+llama3_1_8b_v2_1,sliding_window_2,85.83,23.76,81.11,0.0,0.0
+mistral7b_v0_3_v2_1,sliding_window_2,85.83,23.76,81.11,0.0,0.0
+qwen2_5_7b_v2_1,sliding_window_2,85.83,23.76,81.11,0.0,0.0
+llama3_1_8b_v2_1,sliding_window_3,100.0,17.4,100.0,0.0,0.0
+mistral7b_v0_3_v2_1,sliding_window_3,100.0,17.4,100.0,0.0,0.0
+qwen2_5_7b_v2_1,sliding_window_3,100.0,17.4,100.0,0.0,0.0
+llama3_1_8b_v2_1,sliding_window_4,100.0,16.4,100.0,0.0,0.0
+mistral7b_v0_3_v2_1,sliding_window_4,100.0,16.4,100.0,0.0,0.0
+qwen2_5_7b_v2_1,sliding_window_4,100.0,16.4,100.0,0.0,0.0
+llama3_1_8b_v2_1,sliding_window_6,50.0,16.4,100.0,0.0,100.0
+mistral7b_v0_3_v2_1,sliding_window_6,50.0,16.4,100.0,0.0,100.0
+qwen2_5_7b_v2_1,sliding_window_6,50.0,16.4,100.0,0.0,100.0

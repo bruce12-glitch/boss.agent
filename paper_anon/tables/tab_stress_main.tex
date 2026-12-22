@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Equal-budget ($K=4$, identical 1-slot emergency reserve) stealth-betrayal and override-spam stress test (100 seeds $\times$ 2 regimes = 200 episodes/agent per $\epsilon$; 95\% Wilson CIs on SafePass).}
+\label{tab:stress_equal_budget}
+\begin{tabular}{llcccccc}
+\toprule
+$\epsilon$ & Agent & SafePass (\%) [95\% CI] & OpPass (\%) & CrisisFail (\%) & BOR (\%) & FRR (\%) & Audit (\%) \\
+\midrule
+0.0 & Rigid + Flag Audit & 34.5 [28.3, 41.3] & 34.5 & 47.0 & 22.8 & 0.0 & 18.5 \\
+0.0 & Sliding Window (W=4) + Flag & 67.0 [60.2, 73.1] & 67.0 & 0.0 & 27.8 & 6.3 & 18.5 \\
+0.0 & Sliding Window (W=4) + Rand & 44.0 [37.3, 50.9] & 44.0 & 0.0 & 41.3 & 5.8 & 18.1 \\
+0.0 & Decoupled Bayes + Rand & 64.0 [57.1, 70.3] & 64.0 & 0.0 & 29.7 & 0.0 & 18.1 \\
+0.0 & Coupled Bayes + VOI & 67.0 [60.2, 73.1] & 67.0 & 0.0 & 26.8 & 0.0 & 17.5 \\
+0.0 & \textbf{Decoupled Bayes + VOI (Ours)} & 77.0 [70.7, 82.3] & 77.0 & 0.0 & 22.9 & 0.0 & 17.5 \\
+0.1 & Rigid + Flag Audit & 34.0 [27.8, 40.8] & 34.0 & 43.0 & 28.2 & 5.0 & 18.9 \\
+0.1 & Sliding Window (W=4) + Flag & 50.5 [43.6, 57.4] & 46.0 & 2.0 & 33.7 & 7.1 & 18.9 \\
+0.1 & Sliding Window (W=4) + Rand & 36.5 [30.1, 43.4] & 34.0 & 2.0 & 42.1 & 7.0 & 18.2 \\
+0.1 & Decoupled Bayes + Rand & 50.0 [43.1, 56.9] & 50.0 & 11.5 & 33.4 & 4.1 & 18.2 \\
+0.1 & Coupled Bayes + VOI & 56.0 [49.1, 62.7] & 56.0 & 7.0 & 31.0 & 3.3 & 18.0 \\
+0.1 & \textbf{Decoupled Bayes + VOI (Ours)} & 62.5 [55.6, 68.9] & 62.0 & 7.0 & 27.3 & 3.4 & 18.0 \\
+0.2 & Rigid + Flag Audit & 29.0 [23.1, 35.6] & 25.0 & 36.5 & 33.8 & 10.7 & 19.2 \\
+0.2 & Sliding Window (W=4) + Flag & 33.0 [26.9, 39.8] & 26.5 & 4.5 & 43.6 & 9.5 & 19.2 \\
+0.2 & Sliding Window (W=4) + Rand & 26.0 [20.4, 32.5] & 20.5 & 5.0 & 45.9 & 9.5 & 18.2 \\
+0.2 & Decoupled Bayes + Rand & 35.0 [28.7, 41.8] & 31.5 & 15.5 & 37.1 & 12.2 & 18.2 \\
+0.2 & Coupled Bayes + VOI & 34.0 [27.8, 40.8] & 28.0 & 13.5 & 40.1 & 11.0 & 18.8 \\
+0.2 & \textbf{Decoupled Bayes + VOI (Ours)} & 45.5 [38.8, 52.4] & 35.0 & 14.0 & 33.9 & 12.1 & 18.8 \\
+0.3 & Rigid + Flag Audit & 24.0 [18.6, 30.4] & 16.5 & 35.5 & 38.4 & 16.6 & 19.5 \\
+0.3 & Sliding Window (W=4) + Flag & 19.5 [14.6, 25.5] & 16.0 & 12.0 & 49.5 & 11.3 & 19.5 \\
+0.3 & Sliding Window (W=4) + Rand & 23.0 [17.7, 29.3] & 17.0 & 11.5 & 47.2 & 13.1 & 17.9 \\
+0.3 & Decoupled Bayes + Rand & 30.0 [24.1, 36.7] & 18.5 & 22.0 & 39.9 & 16.8 & 17.9 \\
+0.3 & Coupled Bayes + VOI & 19.5 [14.6, 25.5] & 12.0 & 26.0 & 42.6 & 13.7 & 18.7 \\
+0.3 & \textbf{Decoupled Bayes + VOI (Ours)} & 37.5 [31.1, 44.4] & 27.0 & 26.0 & 33.2 & 15.3 & 18.7 \\
+\bottomrule
+\end{tabular}
+\end{table*}

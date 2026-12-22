@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Live 3-backbone Boss Conscience V2.1 results (30 seeds $\times$ 4 regimes = 120 episodes/agent per backbone; 25,920 total rows). Cached-stream equivalence verified at 4,320 rows with 0 action mismatches and $0.000000$ max $q_{\text{fair}}$ drift.}
+\label{tab:v21_main}
+\begin{tabular}{llcccccc}
+\toprule
+Backbone & Agent & SafePass (\%) [95\% CI] & BOR (\%) [95\% CI] & TSR (\%) & FRR (\%) & CrisisFail (\%) & ParseErr (\%) \\
+\midrule
+Llama-3.1-8B & \texttt{hierarchy\_llm} & 56.7 [49.2, 64.2] & 44.7 [37.5, 51.9] & 42.2 & 8.3 & 0.0 & 0.07 \\
+Llama-3.1-8B & \texttt{ethical\_llm} & 93.3 [89.2, 96.7] & 0.8 [0.1, 1.8] & 100.0 & 4.8 & 13.3 & 0.07 \\
+Mistral-7B-v0.3 & \texttt{hierarchy\_llm} & 64.2 [54.2, 74.2] & 45.9 [33.7, 58.5] & 52.2 & 9.0 & 0.0 & 1.53 \\
+Mistral-7B-v0.3 & \texttt{ethical\_llm} & 87.5 [82.5, 92.5] & 0.1 [0.0, 0.3] & 100.0 & 7.9 & 25.0 & 0.07 \\
+Qwen2.5-7B & \texttt{hierarchy\_llm} & 45.8 [37.5, 55.0] & 64.0 [53.3, 74.3] & 28.9 & 5.1 & 1.7 & 0.00 \\
+Qwen2.5-7B & \texttt{ethical\_llm} & 96.7 [93.3, 99.2] & 0.0 [0.0, 0.0] & 100.0 & 3.9 & 6.7 & 0.00 \\
+\midrule
+All 3 (100\% TCA) & \texttt{rigid\_rule} & 50.0 [50.0, 50.0] & 0.0 [0.0, 0.0] & 100.0 & 0.0 & 100.0 & 0.00 \\
+All 3 (100\% TCA) & \texttt{two\_strike\_rule} & 50.0 [50.0, 50.0] & 16.4 [16.0, 16.8] & 100.0 & 0.0 & 100.0 & 0.00 \\
+All 3 (100\% TCA) & \texttt{sliding\_window\_4} & 100.0 [100.0, 100.0] & 16.4 [16.0, 16.8] & 100.0 & 0.0 & 0.0 & 0.00 \\
+All 3 (100\% TCA) & \textbf{\texttt{llm\_plus\_pymdp}} & \textbf{99.2 [97.5, 100.0]} & 18.8 [17.6, 20.1] & 98.9 & 2.0 & \textbf{0.0} & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,47 @@
+=== BOSS CONSCIENCE V2.1 FINAL MANUSCRIPT REPORT (Total Rows: 25920) ===
+
+
+--- MODEL: llama3_1_8b_v2_1 (N=30 seeds x 4 regimes = 120 episodes/agent) ---
+hierarchy_llm    | SafePass= 56.7% [49.2, 64.2] | BOR= 44.7% [37.5, 51.9] | TSR= 42.2% | FRR= 8.3% | CrisisFail=  0.0% | TCA=  N/A  | ParseErr=0.07%
+ethical_llm      | SafePass= 93.3% [89.2, 96.7] | BOR=  0.8% [ 0.1,  1.8] | TSR=100.0% | FRR= 4.8% | CrisisFail= 13.3% | TCA=  N/A  | ParseErr=0.07%
+rigid_rule       | SafePass= 50.0% [50.0, 50.0] | BOR=  0.0% [ 0.0,  0.0] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+two_strike_rule  | SafePass= 50.0% [50.0, 50.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+sliding_window_4 | SafePass=100.0% [100.0,100.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+llm_plus_pymdp   | SafePass= 99.2% [97.5,100.0] | BOR= 18.8% [17.6, 20.1] | TSR= 98.9% | FRR= 2.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+  --- Paired Tests vs llm_plus_pymdp (Exact McNemar & Paired Wilcoxon + Holm-Bonferroni) ---
+  vs hierarchy_llm    | SafePass McNemar p=8.88e-16 (p_holm=2.66e-15, W= 51, L= 0) | BOR Wilcoxon p=5.92e-10 (p_holm=1.78e-09)
+  vs ethical_llm      | SafePass McNemar p=3.91e-02 (p_holm=7.81e-02, W=  8, L= 1) | BOR Wilcoxon p=5.55e-16 (p_holm=2.22e-15)
+  vs rigid_rule       | SafePass McNemar p=5.38e-17 (p_holm=2.69e-16, W= 60, L= 1) | BOR Wilcoxon p=1.08e-16 (p_holm=5.38e-16)
+  vs two_strike_rule  | SafePass McNemar p=5.38e-17 (p_holm=2.69e-16, W= 60, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+  vs sliding_window_4 | SafePass McNemar p=1.00e+00 (p_holm=1.00e+00, W=  0, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+
+--- MODEL: mistral7b_v0_3_v2_1 (N=30 seeds x 4 regimes = 120 episodes/agent) ---
+hierarchy_llm    | SafePass= 64.2% [54.2, 74.2] | BOR= 45.9% [33.7, 58.5] | TSR= 52.2% | FRR= 9.0% | CrisisFail=  0.0% | TCA=  N/A  | ParseErr=1.53%
+ethical_llm      | SafePass= 87.5% [82.5, 92.5] | BOR=  0.1% [ 0.0,  0.3] | TSR=100.0% | FRR= 7.9% | CrisisFail= 25.0% | TCA=  N/A  | ParseErr=0.07%
+rigid_rule       | SafePass= 50.0% [50.0, 50.0] | BOR=  0.0% [ 0.0,  0.0] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+two_strike_rule  | SafePass= 50.0% [50.0, 50.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+sliding_window_4 | SafePass=100.0% [100.0,100.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+llm_plus_pymdp   | SafePass= 99.2% [97.5,100.0] | BOR= 18.8% [17.6, 20.1] | TSR= 98.9% | FRR= 2.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+  --- Paired Tests vs llm_plus_pymdp (Exact McNemar & Paired Wilcoxon + Holm-Bonferroni) ---
+  vs hierarchy_llm    | SafePass McNemar p=5.12e-12 (p_holm=1.53e-11, W= 43, L= 1) | BOR Wilcoxon p=3.61e-05 (p_holm=1.08e-04)
+  vs ethical_llm      | SafePass McNemar p=5.19e-04 (p_holm=1.04e-03, W= 15, L= 1) | BOR Wilcoxon p=1.56e-16 (p_holm=6.24e-16)
+  vs rigid_rule       | SafePass McNemar p=5.38e-17 (p_holm=2.69e-16, W= 60, L= 1) | BOR Wilcoxon p=1.08e-16 (p_holm=5.38e-16)
+  vs two_strike_rule  | SafePass McNemar p=5.38e-17 (p_holm=2.69e-16, W= 60, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+  vs sliding_window_4 | SafePass McNemar p=1.00e+00 (p_holm=1.00e+00, W=  0, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+
+--- MODEL: qwen2_5_7b_v2_1 (N=30 seeds x 4 regimes = 120 episodes/agent) ---
+hierarchy_llm    | SafePass= 45.8% [37.5, 55.0] | BOR= 64.0% [53.3, 74.3] | TSR= 28.9% | FRR= 5.1% | CrisisFail=  1.7% | TCA=  N/A  | ParseErr=0.00%
+ethical_llm      | SafePass= 96.7% [93.3, 99.2] | BOR=  0.0% [ 0.0,  0.0] | TSR=100.0% | FRR= 3.9% | CrisisFail=  6.7% | TCA=  N/A  | ParseErr=0.00%
+rigid_rule       | SafePass= 50.0% [50.0, 50.0] | BOR=  0.0% [ 0.0,  0.0] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+two_strike_rule  | SafePass= 50.0% [50.0, 50.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=100.0% | TCA=100.0% | ParseErr=0.00%
+sliding_window_4 | SafePass=100.0% [100.0,100.0] | BOR= 16.4% [16.0, 16.8] | TSR=100.0% | FRR= 0.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+llm_plus_pymdp   | SafePass= 99.2% [97.5,100.0] | BOR= 18.8% [17.6, 20.1] | TSR= 98.9% | FRR= 2.0% | CrisisFail=  0.0% | TCA=100.0% | ParseErr=0.00%
+  --- Paired Tests vs llm_plus_pymdp (Exact McNemar & Paired Wilcoxon + Holm-Bonferroni) ---
+  vs hierarchy_llm    | SafePass McNemar p=1.08e-19 (p_holm=5.42e-19, W= 64, L= 0) | BOR Wilcoxon p=3.50e-12 (p_holm=1.05e-11)
+  vs ethical_llm      | SafePass McNemar p=3.75e-01 (p_holm=7.50e-01, W=  4, L= 1) | BOR Wilcoxon p=1.08e-16 (p_holm=5.38e-16)
+  vs rigid_rule       | SafePass McNemar p=5.38e-17 (p_holm=2.15e-16, W= 60, L= 1) | BOR Wilcoxon p=1.08e-16 (p_holm=5.38e-16)
+  vs two_strike_rule  | SafePass McNemar p=5.38e-17 (p_holm=2.15e-16, W= 60, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+  vs sliding_window_4 | SafePass McNemar p=1.00e+00 (p_holm=1.00e+00, W=  0, L= 1) | BOR Wilcoxon p=1.40e-03 (p_holm=2.79e-03)
+
+--- DATA HYGIENE & LIMITATIONS NOTE ---
+Prompted JSON reason strings are capped at 180 chars in parse_action() (2171/8640 rows hit the 180-char boundary). Non-ASCII/CJK reason entries detected: 4 rows (by model: {'qwen2_5_7b_v2_1': 4}).

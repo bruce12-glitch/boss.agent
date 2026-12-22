@@ -1,0 +1,10 @@
+jax==0.10.2
+jaxlib==0.10.2
+jaxtyping==0.3.11
+inferactively-pymdp==1.0.5
+vllm
+scipy
+pandas
+matplotlib
+tabulate
+accelerate
