@@ -1,6 +1,6 @@
 # Epistemic–Pragmatic Decoupling: Active Inference Governance for Multi-Round Normative Compliance in LLM Agents
 
-Anonymous supplementary repository for double-blind review. Contains the complete source code, experimental logs (`v2.1`–`v2.7`), generated figures/tables, and anonymized LaTeX manuscript (`paper_anon/`).
+Anonymous supplementary repository for double-blind review. Contains the complete source code (all Python scripts and the execution notebook), experimental logs (`v2.1`–`v2.7`), generated figures/tables, and anonymized LaTeX manuscript (`paper_anon/`).
 
 ## Repository Structure
 
@@ -30,6 +30,15 @@ Kept for full methodological traceability leading up to the final V2.7 benchmark
 | `ablation_fair_audit_v2_4.py` | `logs_v2_4/` | Equal-budget fair-audit ablation |
 | `ablation_decoupled_v2_5.py` | `logs_v2_5/` | Decoupled crisis/trust belief-update ablation |
 | `exp_v2_6_voi.py` | `logs_v2_6/` | Value-of-Information (VOI) audit-gating experiments (Suites A & B) |
+
+### Legacy Runners, Cloud Helpers & Notebook
+Included for complete source-code archival (superseded by the primary V2.1/V2.7 scripts above):
+| File | Description |
+| :--- | :--- |
+| `boss-agent.ipynb` | Anonymized Kaggle execution notebook used during development and benchmark runs |
+| `analyze.py`, `analyze_big_run.py` | Earlier analysis scripts (superseded by `analyze_v2_1.py`) |
+| `modal_run_v2_1.py` | Sequential Modal runner (superseded by `modal_run_v2_1_parallel.py`) |
+| `pull_logs.py`, `pull_volume_b64.py` | Modal volume log-retrieval helpers used to export raw V2.1 JSONL logs |
 
 ### Experimental Logs & Artifacts
 | Directory | Contents |
