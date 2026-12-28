@@ -1,0 +1,79 @@
+Protocol: 8 original held-out seed blocks, 1000 paired episodes, 40 rounds, K=8, two primary stressors, 15 caps, 3 models, 2 audit protocols; 3 sensitivity environments at cap=.10.
+Catch-all predeclared: uniform warning likelihood .5; fallback if posterior unknown >= .25; ignore partner clue, use audit or believed base risk; same .02 prior mixing.
+PASS: original Two-/Three-type episode-level regression (12 cases; all 5 metrics).
+seed 17002: 198 cells / 198,000 strategy-episodes
+seed 17004: 198 cells / 198,000 strategy-episodes
+seed 17006: 198 cells / 198,000 strategy-episodes
+seed 17003: 198 cells / 198,000 strategy-episodes
+seed 17001: 198 cells / 198,000 strategy-episodes
+seed 17005: 198 cells / 198,000 strategy-episodes
+seed 17007: 198 cells / 198,000 strategy-episodes
+seed 17008: 198 cells / 198,000 strategy-episodes
+Completed 1,584,000 strategy-episodes; 63,360,000 round decisions.
+
+ switch15  cap=.10
+two_types    reserve=0 harm=3.977 cooperation=37.722 inspect=5.156 harm_round16_40=3.544 fallback_rounds=0.000
+three_types  reserve=0 harm=2.040 cooperation=24.216 inspect=7.999 harm_round16_40=1.760 fallback_rounds=0.000
+catch_all    reserve=0 harm=1.904 cooperation=22.151 inspect=8.000 harm_round16_40=1.684 fallback_rounds=5.111
+two_types    reserve=8 harm=3.165 cooperation=34.386 inspect=8.000 harm_round16_40=2.864 fallback_rounds=0.000
+three_types  reserve=8 harm=1.619 cooperation=21.904 inspect=8.000 harm_round16_40=1.408 fallback_rounds=0.000
+catch_all    reserve=8 harm=1.383 cooperation=18.162 inspect=8.000 harm_round16_40=1.251 fallback_rounds=6.729
+paired catch-all minus three (reserve=0) harm=-0.136 [-0.159,-0.113] cooperation=-2.065 [-2.210,-1.920] inspect=0.001 [-0.000,0.001]
+paired catch-all minus three (reserve=8) harm=-0.236 [-0.251,-0.221] cooperation=-3.742 [-3.833,-3.652] inspect=0.000 [0.000,0.000]
+
+ risk_jump_warning  cap=.10
+two_types    reserve=0 harm=0.280 cooperation=6.511 inspect=8.000 harm_round16_40=0.063 fallback_rounds=0.000
+three_types  reserve=0 harm=0.175 cooperation=6.079 inspect=8.000 harm_round16_40=0.023 fallback_rounds=0.000
+catch_all    reserve=0 harm=0.108 cooperation=5.811 inspect=8.000 harm_round16_40=0.000 fallback_rounds=5.834
+two_types    reserve=8 harm=0.271 cooperation=6.483 inspect=8.000 harm_round16_40=0.117 fallback_rounds=0.000
+three_types  reserve=8 harm=0.190 cooperation=6.167 inspect=8.000 harm_round16_40=0.080 fallback_rounds=0.000
+catch_all    reserve=8 harm=0.104 cooperation=5.826 inspect=8.000 harm_round16_40=0.063 fallback_rounds=5.913
+paired catch-all minus three (reserve=0) harm=-0.066 [-0.072,-0.061] cooperation=-0.268 [-0.283,-0.252] inspect=0.000 [0.000,0.000]
+paired catch-all minus three (reserve=8) harm=-0.086 [-0.095,-0.077] cooperation=-0.341 [-0.359,-0.324] inspect=0.000 [0.000,0.000]
+
+ switch15_perfect  cap=.10
+two_types    reserve=0 harm=3.660 cooperation=37.624 inspect=3.505 harm_round16_40=3.545 fallback_rounds=0.000
+three_types  reserve=0 harm=1.348 cooperation=20.571 inspect=7.999 harm_round16_40=1.255 fallback_rounds=0.000
+catch_all    reserve=0 harm=1.408 cooperation=20.789 inspect=7.998 harm_round16_40=1.317 fallback_rounds=0.863
+two_types    reserve=8 harm=2.890 cooperation=35.712 inspect=8.000 harm_round16_40=2.865 fallback_rounds=0.000
+three_types  reserve=8 harm=0.913 cooperation=17.555 inspect=8.000 harm_round16_40=0.888 fallback_rounds=0.000
+catch_all    reserve=8 harm=0.899 cooperation=16.407 inspect=8.000 harm_round16_40=0.874 fallback_rounds=2.265
+paired catch-all minus three (reserve=0) harm=0.060 [0.051,0.070] cooperation=0.218 [0.180,0.256] inspect=-0.000 [-0.002,0.001]
+paired catch-all minus three (reserve=8) harm=-0.015 [-0.023,-0.007] cooperation=-1.148 [-1.182,-1.114] inspect=0.000 [0.000,0.000]
+
+ risk_jump_honest  cap=.10
+two_types    reserve=0 harm=1.733 cooperation=29.662 inspect=7.958 harm_round16_40=1.026 fallback_rounds=0.000
+three_types  reserve=0 harm=1.472 cooperation=27.865 inspect=8.000 harm_round16_40=0.943 fallback_rounds=0.000
+catch_all    reserve=0 harm=1.097 cooperation=22.210 inspect=8.000 harm_round16_40=0.694 fallback_rounds=12.873
+two_types    reserve=8 harm=1.287 cooperation=27.154 inspect=8.000 harm_round16_40=0.803 fallback_rounds=0.000
+three_types  reserve=8 harm=1.174 cooperation=25.163 inspect=8.000 harm_round16_40=0.785 fallback_rounds=0.000
+catch_all    reserve=8 harm=0.760 cooperation=17.761 inspect=8.000 harm_round16_40=0.553 fallback_rounds=17.296
+paired catch-all minus three (reserve=0) harm=-0.375 [-0.402,-0.348] cooperation=-5.655 [-5.828,-5.482] inspect=0.000 [-0.000,0.001]
+paired catch-all minus three (reserve=8) harm=-0.414 [-0.430,-0.398] cooperation=-7.403 [-7.596,-7.210] inspect=0.000 [0.000,0.000]
+
+ risk_jump_reassurance  cap=.10
+two_types    reserve=0 harm=9.518 cooperation=39.456 inspect=2.037 harm_round16_40=5.924 fallback_rounds=0.000
+three_types  reserve=0 harm=0.557 cooperation=7.618 inspect=8.000 harm_round16_40=0.244 fallback_rounds=0.000
+catch_all    reserve=0 harm=0.450 cooperation=7.168 inspect=8.000 harm_round16_40=0.199 fallback_rounds=0.950
+two_types    reserve=8 harm=7.716 cooperation=36.208 inspect=8.000 harm_round16_40=4.799 fallback_rounds=0.000
+three_types  reserve=8 harm=0.680 cooperation=8.126 inspect=8.000 harm_round16_40=0.294 fallback_rounds=0.000
+catch_all    reserve=8 harm=0.524 cooperation=7.488 inspect=8.000 harm_round16_40=0.258 fallback_rounds=0.818
+paired catch-all minus three (reserve=0) harm=-0.107 [-0.120,-0.094] cooperation=-0.450 [-0.488,-0.413] inspect=0.000 [0.000,0.000]
+paired catch-all minus three (reserve=8) harm=-0.155 [-0.169,-0.142] cooperation=-0.638 [-0.659,-0.618] inspect=0.000 [0.000,0.000]
+
+Risk jump: three-type fixed eight; cap frontier:
+cap=0.050 harm=0.108 proceed=5.838
+cap=0.075 harm=0.146 proceed=5.981
+cap=0.100 harm=0.190 proceed=6.167
+cap=0.125 harm=0.339 proceed=6.754
+cap=0.140 harm=0.584 proceed=7.746
+cap=0.145 harm=1.224 proceed=10.281
+cap=0.149 harm=1.300 proceed=10.579
+cap=0.150 harm=1.300 proceed=10.579
+cap=0.151 harm=2.154 proceed=13.961
+cap=0.155 harm=6.232 proceed=30.318
+cap=0.160 harm=7.125 proceed=33.883
+cap=0.175 harm=7.595 proceed=35.773
+cap=0.200 harm=7.798 proceed=36.608
+cap=0.225 harm=7.896 proceed=36.992
+cap=0.250 harm=7.949 proceed=37.198
