@@ -1,5 +1,0 @@
-pymdp policy scores [[3.1250827 2.9004025]]
-analytic score utility + entropy [3.1250827 2.9004025]
-relative score difference 0.22468019 0.22468019
-pymdp four-state warning posterior [0.11538461 0.11538461 0.65384614 0.11538461] analytic [0.11538462 0.11538462 0.65384615 0.11538462]
-Both numerical parity checks passed.

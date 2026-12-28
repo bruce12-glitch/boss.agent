@@ -1,3 +1,0 @@
-inferactively-pymdp==1.0.5
-jax==0.12.2
-scipy==1.18.1
